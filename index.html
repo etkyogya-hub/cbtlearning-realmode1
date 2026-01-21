@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CBT Intelligence — Real Mode 4.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  background:#000;
+  overflow:hidden;
+  font-family:system-ui,Arial,sans-serif;
+  color:#fff;
+}
+
+.frame{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.phone-wrap{ perspective:1800px; }
+
+.phone{
+  width:360px;
+  height:720px;
+  border-radius:42px;
+  background:#020202;
+  box-shadow:
+    0 0 80px rgba(0,150,255,.75),
+    inset 0 0 0 2px rgba(0,150,255,.9);
+  transform:rotateY(-18deg) rotateX(8deg);
+  animation:float 5s ease-in-out infinite;
+  position:relative;
+  overflow:hidden;
+}
+
+@keyframes float{
+  0%{transform:rotateY(-18deg) rotateX(8deg) translateY(0);}
+  50%{transform:rotateY(-14deg) rotateX(6deg) translateY(-14px);}
+  100%{transform:rotateY(-18deg) rotateX(8deg) translateY(0);}
+}
+
+.screen{
+  position:absolute;
+  inset:18px;
+  border-radius:28px;
+  background:#000;
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  box-sizing:border-box;
+}
+
+.header{
+  text-align:center;
+  font-size:14px;
+  opacity:.7;
+}
+
+.question{
+  margin:20px 0;
+  font-size:20px;
+  text-align:center;
+}
+
+.option{
+  border:1px solid rgba(0,150,255,.4);
+  padding:12px;
+  border-radius:14px;
+  margin:8px 0;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.option:hover{
+  background:rgba(0,150,255,.12);
+}
+
+.timer{
+  text-align:center;
+  font-size:34px;
+  color:#0ff;
+  font-weight:800;
+  margin-top:10px;
+}
+
+.reveal{
+  margin-top:12px;
+  font-size:15px;
+  text-align:center;
+  opacity:.85;
+  display:none;
+}
+
+.controls{
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.btn{
+  border:1px solid rgba(0,150,255,.6);
+  border-radius:12px;
+  padding:8px 12px;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.rationale{
+  position:absolute;
+  inset:0;
+  background:#000;
+  padding:20px;
+  display:none;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.cta{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-size:12px;
+  opacity:.6;
+}
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="screen" id="app">
+
+        <div class="header">CBT Intelligence System</div>
+
+        <div class="question" id="question"></div>
+
+        <div class="option" onclick="choose(0)" id="o0"></div>
+        <div class="option" onclick="choose(1)" id="o1"></div>
+        <div class="option" onclick="choose(2)" id="o2"></div>
+        <div class="option" onclick="choose(3)" id="o3"></div>
+
+        <div class="timer" id="timer">6</div>
+
+        <div class="reveal" id="reveal"></div>
+
+        <div class="controls">
+          <div class="btn" onclick="prev()">◀ Prev</div>
+          <div class="btn" onclick="showRationale()">Rationale</div>
+          <div class="btn" onclick="next()">Next ▶</div>
+        </div>
+
+        <div class="cta">Swipe • Think • Train — Full system → bio</div>
+
+        <div class="rationale" id="rationale">
+          <b>7-Step Rationale Engine</b><br><br>
+          1. Domain & Language<br>
+          2. Core Competence<br>
+          3. User Reasoning<br>
+          4. Option Analysis<br>
+          5. Meta Audit<br>
+          6. Confidence Calibration<br>
+          7. Key Insight<br><br>
+          <div class="btn" onclick="hideRationale()">Back</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Swipe detection
+let startX = 0;
+document.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+document.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if(dx > 50) prev();
+  if(dx < -50) next();
+});
+</script>
+
+</body>
+</html>
